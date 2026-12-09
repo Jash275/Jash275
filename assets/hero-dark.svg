@@ -1,112 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Jash Jivani — Audit Analytics, Generative AI, Full-Stack Systems">
-  <defs>
-    <pattern id="hero-grid-dark" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1f1f23" stroke-width="1"/>
-    </pattern>
-    <radialGradient id="hero-glow-dark" cx="18%" cy="22%" r="65%">
-      <stop offset="0%" stop-color="#33e092" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#18181b" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="wave-grad-dark" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#33e092" stop-opacity="0.15"/>
-      <stop offset="50%" stop-color="#33e092" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#0cce6b" stop-opacity="0.2"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 184" width="1200" height="184" role="img" aria-label="Jash Jivani — IT Undergrad at DJSCE Mumbai, Audit Analytics, Generative AI, Full-Stack">
+  <rect x="0.75" y="0.75" width="1198.5" height="182.5" rx="12" fill="#18181b" stroke="#27272a" stroke-width="1.5"/>
 
-  <!-- Left Main Bento Panel -->
-  <rect x="2" y="2" width="746" height="376" rx="16" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <rect x="2" y="2" width="746" height="376" rx="16" fill="url(#hero-grid-dark)"/>
-  <rect x="2" y="2" width="746" height="376" rx="16" fill="url(#hero-glow-dark)"/>
+  <!-- Subtle architectural corner registration -->
+  <path d="M 28 42 L 28 28 L 42 28" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
+  <path d="M 1158 28 L 1172 28 L 1172 42" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
 
-  <!-- Live Status Pill -->
-  <rect x="34" y="30" width="368" height="30" rx="15" fill="#064e3b" stroke="#33e092" stroke-opacity="0.45" stroke-width="1"/>
-  <circle cx="52" cy="45" r="4.5" fill="#33e092">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
+  <!-- Single quiet status dot + location (sentence case, no tracked caps) -->
+  <circle cx="52" cy="52" r="4" fill="#33e092">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="52" cy="45" r="4.5" fill="none" stroke="#33e092" stroke-width="1.5">
-    <animate attributeName="r" values="4.5;10;4.5" dur="2.2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;0;0.7" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="66" y="49" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="#6ee7b7">
-    OPEN TO SWE, DATA &amp; AI ROLES · MUMBAI
+  <text x="66" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="500" fill="#a1a1aa">
+    Mumbai, India · Open to software, data, and AI roles
   </text>
 
-  <!-- Display Name & Positioning -->
-  <text x="34" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5" fill="#f4f4f5">
+  <!-- Primary Display Name -->
+  <text x="48" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="600" letter-spacing="-1.2" fill="#f4f4f5">
     Jash Jivani
   </text>
-  <text x="36" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500" fill="#a1a1aa">
-    Audit Analytics  ·  Generative AI  ·  Full-Stack Systems
+
+  <!-- One-line positioning -->
+  <text x="48" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="400" fill="#a1a1aa">
+    B.Tech IT (DevOps Honors, 8.99 GPA) at DJSCE · Audit analytics, RAG pipelines, and full-stack systems
   </text>
-  <text x="36" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#71717a">
-    IT Undergrad @ DJSCE (DevOps Honors) · Full-Population Controls &amp; RAG Pipelines
-  </text>
 
-  <!-- Animated Signal / Pipeline Flow -->
-  <g transform="translate(34, 240)">
-    <rect x="0" y="0" width="682" height="106" rx="12" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-    <text x="18" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2" fill="#71717a">EXECUTION PIPELINE // TELEMETRY</text>
-
-    <!-- Pipeline Track -->
-    <line x1="60" y1="62" x2="622" y2="62" stroke="#3f3f46" stroke-width="2" stroke-dasharray="4 4"/>
-    <path d="M 60 62 Q 200 40 340 62 T 622 62" fill="none" stroke="url(#wave-grad-dark)" stroke-width="2"/>
-
-    <!-- Traveling Signal Pulse -->
-    <circle cx="60" cy="62" r="4.5" fill="#33e092">
-      <animate attributeName="cx" values="60;622;60" dur="5.5s" repeatCount="indefinite"/>
-    </circle>
-
-    <!-- 4 Pipeline Nodes -->
-    <g transform="translate(60, 62)">
-      <circle r="7" fill="#18181b" stroke="#33e092" stroke-width="2"/>
-      <text x="0" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#f4f4f5">01. INGEST</text>
-    </g>
-    <g transform="translate(247, 62)">
-      <circle r="7" fill="#18181b" stroke="#33e092" stroke-width="2"/>
-      <text x="0" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#f4f4f5">02. CONTROL TEST</text>
-    </g>
-    <g transform="translate(434, 62)">
-      <circle r="7" fill="#18181b" stroke="#33e092" stroke-width="2"/>
-      <text x="0" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#f4f4f5">03. ANOMALY ML</text>
-    </g>
-    <g transform="translate(622, 62)">
-      <circle r="7" fill="#33e092" stroke="#33e092" stroke-width="2"/>
-      <text x="0" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#33e092">04. RAG VERIFY</text>
-    </g>
-  </g>
-
-  <!-- Right Top Bento Tiles -->
-  <rect x="766" y="2" width="208" height="114" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <text x="786" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#71717a">ACADEMIC GPA</text>
-  <text x="786" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="800" fill="#33e092">8.99<tspan font-size="16" font-weight="500" fill="#71717a"> / 10</tspan></text>
-  <text x="786" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a1a1aa">DJSCE B.Tech IT · '27</text>
-
-  <rect x="990" y="2" width="208" height="114" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <text x="1010" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#71717a">PUBLICATION</text>
-  <text x="1010" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="800" fill="#f4f4f5">ISICVA 2026</text>
-  <text x="1010" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#33e092">Legal RAG · Accepted</text>
-
-  <!-- Right Middle Stat Strip -->
-  <rect x="766" y="130" width="432" height="66" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <text x="786" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#71717a">EXPERIENCE // MAY – JUN 2026</text>
-  <text x="786" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" font-weight="700" fill="#f4f4f5">Color Papers India <tspan font-weight="400" fill="#a1a1aa">· Data Analyst Intern</tspan></text>
-
-  <!-- Right Bottom Terminal Bento -->
-  <rect x="766" y="210" width="432" height="168" rx="14" fill="#09090b" stroke="#3f3f46" stroke-width="1.5"/>
-  <rect x="766" y="210" width="432" height="32" rx="14" fill="#27272a"/>
-  <rect x="766" y="228" width="432" height="14" fill="#27272a"/>
-  <circle cx="786" cy="226" r="4.5" fill="#ef4444" opacity="0.8"/>
-  <circle cx="802" cy="226" r="4.5" fill="#f59e0b" opacity="0.8"/>
-  <circle cx="818" cy="226" r="4.5" fill="#33e092"/>
-  <text x="836" y="230" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a1a1aa">jash@djsce ~ /profile</text>
-
-  <text x="786" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#33e092">$ cat focus.json</text>
-  <text x="786" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#a1a1aa">{</text>
-  <text x="802" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#f4f4f5">"stack": <tspan fill="#33e092">["Python", "SQL", "Power BI", "RAG"]</tspan>,</text>
-  <text x="802" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#f4f4f5">"site": <tspan fill="#33e092">"https://jashjivani.dev"</tspan></text>
-  <text x="786" y="350" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#a1a1aa">}</text>
-  <rect x="804" y="340" width="7" height="13" fill="#33e092">
-    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
-  </rect>
+  <!-- Hairline emerald accent rule -->
+  <line x1="48" y1="183.25" x2="180" y2="183.25" stroke="#33e092" stroke-width="2"/>
 </svg>
