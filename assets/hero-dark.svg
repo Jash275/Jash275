@@ -1,28 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 184" width="1200" height="184" role="img" aria-label="Jash Jivani — IT Undergrad at DJSCE Mumbai, Audit Analytics, Generative AI, Full-Stack">
-  <rect x="0.75" y="0.75" width="1198.5" height="182.5" rx="12" fill="#18181b" stroke="#27272a" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Jash Jivani — Systems, AI/ML, and Full-Stack Engineering">
+  <defs>
+    <linearGradient id="sky-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1021"/>
+      <stop offset="55%" stop-color="#131a36"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="aurora-cyan" cx="76%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26"/>
+      <stop offset="60%" stop-color="#818cf8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0b1021" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora-violet" cx="22%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0b1021" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave-1-d" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="wave-2-d" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.10"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="title-grad-d" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="65%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <clipPath id="hero-clip-d">
+      <rect width="1200" height="340" rx="16"/>
+    </clipPath>
+  </defs>
 
-  <!-- Subtle architectural corner registration -->
-  <path d="M 28 42 L 28 28 L 42 28" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
-  <path d="M 1158 28 L 1172 28 L 1172 42" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
+  <g clip-path="url(#hero-clip-d)">
+    <!-- Midnight Indigo Sky -->
+    <rect width="1200" height="340" fill="url(#sky-dark)"/>
+    <rect width="1200" height="340" fill="url(#aurora-cyan)"/>
+    <rect width="1200" height="340" fill="url(#aurora-violet)"/>
 
-  <!-- Single quiet status dot + location (sentence case, no tracked caps) -->
-  <circle cx="52" cy="52" r="4" fill="#33e092">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>
-  </circle>
-  <text x="66" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="500" fill="#a1a1aa">
-    Mumbai, India · Open to software, data, and AI roles
-  </text>
+    <!-- Subtle Starfield / Data Points -->
+    <g fill="#e2e8f0" opacity="0.45">
+      <circle cx="110" cy="48" r="1.2"/><circle cx="290" cy="36" r="1.5"/>
+      <circle cx="480" cy="64" r="1"/><circle cx="660" cy="44" r="1.3"/>
+      <circle cx="820" cy="52" r="1.1"/><circle cx="1090" cy="40" r="1.4"/>
+      <circle cx="740" cy="128" r="1"/><circle cx="1140" cy="146" r="1.2"/>
+    </g>
 
-  <!-- Primary Display Name -->
-  <text x="48" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="600" letter-spacing="-1.2" fill="#f4f4f5">
-    Jash Jivani
-  </text>
+    <!-- Layered Flowing Waves -->
+    <path fill="url(#wave-1-d)">
+      <animate attributeName="d" dur="12s" repeatCount="indefinite"
+        values="M0,260 C240,210 420,300 660,255 C900,210 1050,285 1200,245 L1200,340 L0,340 Z;
+                M0,250 C260,295 450,215 690,260 C920,300 1060,220 1200,255 L1200,340 L0,340 Z;
+                M0,260 C240,210 420,300 660,255 C900,210 1050,285 1200,245 L1200,340 L0,340 Z"/>
+    </path>
+    <path fill="url(#wave-2-d)">
+      <animate attributeName="d" dur="9s" repeatCount="indefinite"
+        values="M0,285 C200,320 440,245 700,285 C940,320 1080,255 1200,280 L1200,340 L0,340 Z;
+                M0,275 C230,245 470,315 720,275 C950,240 1090,305 1200,270 L1200,340 L0,340 Z;
+                M0,285 C200,320 440,245 700,285 C940,320 1080,255 1200,280 L1200,340 L0,340 Z"/>
+    </path>
 
-  <!-- One-line positioning -->
-  <text x="48" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="400" fill="#a1a1aa">
-    B.Tech IT (DevOps Honors, 8.99 GPA) at DJSCE · Audit analytics, RAG pipelines, and full-stack systems
-  </text>
+    <!-- Right-Side Animated Isometric Constellation & Orbital Geometry -->
+    <g transform="translate(945, 162)">
+      <!-- Outer Rotating Ring + Orbiting Satellite -->
+      <g>
+        <circle r="108" fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="6 8"/>
+        <circle cx="108" cy="0" r="3.5" fill="#38bdf8"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="32s" repeatCount="indefinite"/>
+      </g>
+      <!-- Counter-Rotating Inner Ring -->
+      <g>
+        <circle r="76" fill="none" stroke="#a78bfa" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="14 6 3 6"/>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite"/>
+      </g>
+      <!-- Isometric Cube Wireframe -->
+      <polygon points="0,-48 42,-24 42,24 0,48 -42,24 -42,-24" fill="#161e3d" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1.6"/>
+      <path d="M 0,-48 L 0,0 M 0,0 L 42,-24 M 0,0 L -42,-24 M 0,0 L 0,48" fill="none" stroke="#818cf8" stroke-width="1.3" stroke-opacity="0.75"/>
+      <!-- Pulsing Nodes -->
+      <circle cx="0" cy="0" r="5" fill="#38bdf8">
+        <animate attributeName="r" values="4.5;7;4.5" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="42" cy="-24" r="3.5" fill="#a78bfa"/>
+      <circle cx="-42" cy="-24" r="3.5" fill="#38bdf8"/>
+      <circle cx="0" cy="48" r="3.5" fill="#fbbf24"/>
+      <circle cx="96" cy="-48" r="3" fill="#38bdf8" opacity="0.8"/>
+      <circle cx="-92" cy="54" r="3" fill="#a78bfa" opacity="0.8"/>
+      <line x1="42" y1="-24" x2="96" y2="-48" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1"/>
+      <line x1="-42" y1="24" x2="-92" y2="54" stroke="#a78bfa" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
 
-  <!-- Hairline emerald accent rule -->
-  <line x1="48" y1="183.25" x2="180" y2="183.25" stroke="#33e092" stroke-width="2"/>
+    <!-- Left-Side Display Typography -->
+    <g transform="translate(64, 72)">
+      <rect x="0" y="0" width="236" height="28" rx="14" fill="#161e3d" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+      <circle cx="16" cy="14" r="4" fill="#38bdf8">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="28" y="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.7" fill="#bae6fd">
+        MUMBAI, IN · OPEN TO ROLES
+      </text>
+
+      <text x="0" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.6" fill="url(#title-grad-d)">
+        Jash Jivani
+      </text>
+
+      <text x="2" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="500" fill="#cbd5e1">
+        Systems  ·  AI/ML  ·  Full-Stack Engineering
+      </text>
+
+      <text x="2" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#94a3b8">
+        B.Tech IT (DevOps Honors · 8.99 GPA) @ DJSCE  |  ISICVA 2026 Accepted
+      </text>
+    </g>
+
+    <!-- Subtle Outer Border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="15.5" fill="none" stroke="#283566" stroke-width="1.5"/>
+  </g>
 </svg>

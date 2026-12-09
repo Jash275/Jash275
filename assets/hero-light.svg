@@ -1,28 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 184" width="1200" height="184" role="img" aria-label="Jash Jivani — IT Undergrad at DJSCE Mumbai, Audit Analytics, Generative AI, Full-Stack">
-  <rect x="0.75" y="0.75" width="1198.5" height="182.5" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Jash Jivani — Systems, AI/ML, and Full-Stack Engineering">
+  <defs>
+    <linearGradient id="sky-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <radialGradient id="aurora-cyan-l" cx="76%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#4f46e5" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave-1-l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#4f46e5" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="wave-2-l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.10"/>
+    </linearGradient>
+    <clipPath id="hero-clip-l">
+      <rect width="1200" height="340" rx="16"/>
+    </clipPath>
+  </defs>
 
-  <!-- Subtle architectural corner registration -->
-  <path d="M 28 42 L 28 28 L 42 28" fill="none" stroke="#d4d4d8" stroke-width="1.2"/>
-  <path d="M 1158 28 L 1172 28 L 1172 42" fill="none" stroke="#d4d4d8" stroke-width="1.2"/>
+  <g clip-path="url(#hero-clip-l)">
+    <rect width="1200" height="340" fill="url(#sky-light)"/>
+    <rect width="1200" height="340" fill="url(#aurora-cyan-l)"/>
 
-  <!-- Single quiet status dot + location (sentence case, no tracked caps) -->
-  <circle cx="52" cy="52" r="4" fill="#059669">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>
-  </circle>
-  <text x="66" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="500" fill="#52525b">
-    Mumbai, India · Open to software, data, and AI roles
-  </text>
+    <!-- Layered Flowing Waves -->
+    <path fill="url(#wave-1-l)">
+      <animate attributeName="d" dur="12s" repeatCount="indefinite"
+        values="M0,260 C240,210 420,300 660,255 C900,210 1050,285 1200,245 L1200,340 L0,340 Z;
+                M0,250 C260,295 450,215 690,260 C920,300 1060,220 1200,255 L1200,340 L0,340 Z;
+                M0,260 C240,210 420,300 660,255 C900,210 1050,285 1200,245 L1200,340 L0,340 Z"/>
+    </path>
+    <path fill="url(#wave-2-l)">
+      <animate attributeName="d" dur="9s" repeatCount="indefinite"
+        values="M0,285 C200,320 440,245 700,285 C940,320 1080,255 1200,280 L1200,340 L0,340 Z;
+                M0,275 C230,245 470,315 720,275 C950,240 1090,305 1200,270 L1200,340 L0,340 Z;
+                M0,285 C200,320 440,245 700,285 C940,320 1080,255 1200,280 L1200,340 L0,340 Z"/>
+    </path>
 
-  <!-- Primary Display Name -->
-  <text x="48" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="600" letter-spacing="-1.2" fill="#18181b">
-    Jash Jivani
-  </text>
+    <!-- Right-Side Animated Isometric Constellation & Orbital Geometry -->
+    <g transform="translate(945, 162)">
+      <g>
+        <circle r="108" fill="none" stroke="#0284c7" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="6 8"/>
+        <circle cx="108" cy="0" r="3.5" fill="#0284c7"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="32s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle r="76" fill="none" stroke="#4f46e5" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="14 6 3 6"/>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite"/>
+      </g>
+      <polygon points="0,-48 42,-24 42,24 0,48 -42,24 -42,-24" fill="#ffffff" fill-opacity="0.72" stroke="#0284c7" stroke-width="1.6"/>
+      <path d="M 0,-48 L 0,0 M 0,0 L 42,-24 M 0,0 L -42,-24 M 0,0 L 0,48" fill="none" stroke="#4f46e5" stroke-width="1.3" stroke-opacity="0.75"/>
+      <circle cx="0" cy="0" r="5" fill="#0284c7">
+        <animate attributeName="r" values="4.5;7;4.5" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="42" cy="-24" r="3.5" fill="#4f46e5"/>
+      <circle cx="-42" cy="-24" r="3.5" fill="#0284c7"/>
+      <circle cx="0" cy="48" r="3.5" fill="#d97706"/>
+      <circle cx="96" cy="-48" r="3" fill="#0284c7" opacity="0.8"/>
+      <circle cx="-92" cy="54" r="3" fill="#4f46e5" opacity="0.8"/>
+      <line x1="42" y1="-24" x2="96" y2="-48" stroke="#0284c7" stroke-opacity="0.35" stroke-width="1"/>
+      <line x1="-42" y1="24" x2="-92" y2="54" stroke="#4f46e5" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
 
-  <!-- One-line positioning -->
-  <text x="48" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="400" fill="#52525b">
-    B.Tech IT (DevOps Honors, 8.99 GPA) at DJSCE · Audit analytics, RAG pipelines, and full-stack systems
-  </text>
+    <!-- Left-Side Display Typography -->
+    <g transform="translate(64, 72)">
+      <rect x="0" y="0" width="236" height="28" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="16" cy="14" r="4" fill="#0284c7">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="28" y="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.7" fill="#312e81">
+        MUMBAI, IN · OPEN TO ROLES
+      </text>
 
-  <!-- Hairline emerald accent rule -->
-  <line x1="48" y1="183.25" x2="180" y2="183.25" stroke="#059669" stroke-width="2"/>
+      <text x="0" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.6" fill="#0f172a">
+        Jash Jivani
+      </text>
+
+      <text x="2" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="500" fill="#334155">
+        Systems  ·  AI/ML  ·  Full-Stack Engineering
+      </text>
+
+      <text x="2" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#475569">
+        B.Tech IT (DevOps Honors · 8.99 GPA) @ DJSCE  |  ISICVA 2026 Accepted
+      </text>
+    </g>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="15.5" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+  </g>
 </svg>
