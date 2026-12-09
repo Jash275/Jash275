@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Jash Jivani — Software &amp; GenAI Engineering, Data &amp; Audit Analytics">
+  <defs>
+    <pattern id="grid-light" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e4e4e7" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="accent-bar-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="60%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bg-glow-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.06"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Surface -->
+  <rect width="1200" height="300" rx="12" fill="#ffffff"/>
+  <rect width="1200" height="300" rx="12" fill="url(#grid-light)"/>
+  <rect width="1200" height="300" rx="12" fill="url(#bg-glow-light)"/>
+  <rect x="1" y="1" width="1198" height="298" rx="11" fill="none" stroke="#d4d4d8" stroke-width="1.5"/>
+
+  <!-- Top Architectural Accent Line -->
+  <rect x="48" y="36" width="320" height="2" fill="url(#accent-bar-light)"/>
+
+  <!-- Corner Registration Marks -->
+  <path d="M 24 44 L 24 24 L 44 24" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+  <path d="M 1156 24 L 1176 24 L 1176 44" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+  <path d="M 24 256 L 24 276 L 44 276" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+  <path d="M 1156 276 L 1176 276 L 1176 256" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+
+  <!-- Header Metadata -->
+  <circle cx="56" cy="64" r="4.5" fill="#059669">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="72" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.8" fill="#047857">
+    JASHJIVANI.DEV // MUMBAI, INDIA // OPEN TO ROLES &amp; RESEARCH
+  </text>
+
+  <!-- Main Name -->
+  <text x="48" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.2" fill="#18181b">
+    Jash Jivani
+  </text>
+
+  <!-- Positioning Subtitle -->
+  <text x="50" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="21" font-weight="400" fill="#52525b">
+    Audit Analytics  ·  Generative AI  ·  Full-Stack Systems
+  </text>
+
+  <!-- Metadata Chips -->
+  <g transform="translate(48, 212)">
+    <rect x="0" y="0" width="318" height="36" rx="6" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1"/>
+    <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#27272a">
+      B.Tech IT (DevOps Honors) · GPA 8.99
+    </text>
+
+    <rect x="334" y="0" width="222" height="36" rx="6" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="350" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#047857">
+      ISICVA 2026 Accepted
+    </text>
+
+    <rect x="572" y="0" width="248" height="36" rx="6" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1"/>
+    <text x="588" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#27272a">
+      DJSCE Mumbai · 2023–2027
+    </text>
+  </g>
+
+  <!-- Right-side Architectural Diagram Motif -->
+  <g transform="translate(940, 64)" opacity="0.95">
+    <rect x="0" y="0" width="204" height="172" rx="8" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.5"/>
+    <line x1="0" y1="34" x2="204" y2="34" stroke="#d4d4d8" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4" fill="#d4d4d8"/>
+    <circle cx="32" cy="17" r="4" fill="#d4d4d8"/>
+    <circle cx="46" cy="17" r="4" fill="#059669"/>
+    <text x="64" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#71717a">SYSTEMS.SPEC</text>
+
+    <text x="16" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#52525b">01 / Control Testing</text>
+    <text x="16" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#52525b">02 / Anomaly ML</text>
+    <text x="16" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#52525b">03 / RAG Pipelines</text>
+    <text x="16" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#047857">04 / Full-Stack APIs</text>
+    <line x1="16" y1="154" x2="188" y2="154" stroke="#e4e4e7" stroke-width="1"/>
+  </g>
+</svg>
