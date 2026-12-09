@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 52" width="1200" height="52" role="img" aria-label="Experience, Research &amp; Education">
+  <rect x="0" y="8" width="44" height="28" rx="6" fill="#064e3b" stroke="#33e092" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="22" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6ee7b7">03</text>
+  <text x="58" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3" fill="#f4f4f5">Experience, Research &amp; Education</text>
+  <text x="1196" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#71717a">DJSCE · ISICVA '26 · COLOR PAPERS</text>
+  <line x1="0" y1="46" x2="1200" y2="46" stroke="#27272a" stroke-width="1"/>
+  <rect x="0" y="45" width="96" height="2" fill="#33e092"/>
+</svg>
