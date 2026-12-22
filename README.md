@@ -3,6 +3,8 @@
   <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark.svg">
     <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/hero-mobile-light.svg">
+    <source media="(min-width: 768px) and (max-width: 950px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark.svg">
+    <source media="(min-width: 768px) and (max-width: 950px) and (prefers-color-scheme: light)" srcset="./assets/hero-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
     <img src="./assets/hero-dark.svg" width="100%" alt="Jash Jivani. Data, audit analytics and GenAI engineering. IT undergrad at DJSCE Mumbai, open to internships. I test the whole population, not a sample. A grid of 343 squares stands for 2,398 audited accounts, about 7 accounts each. A snake eats the green squares, which are the 1,065 exceptions: 389 ex-employees who still had access and 676 other exceptions. 1,333 accounts were clean."></picture></a>
@@ -70,6 +72,8 @@ I co-authored a paper on hybrid legal summarization and RAG-based Q&A, accepted 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tools-mobile-dark.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/tools-mobile-light.svg">
+  <source media="(min-width: 768px) and (max-width: 950px) and (prefers-color-scheme: dark)" srcset="./assets/tools-mobile-dark.svg">
+  <source media="(min-width: 768px) and (max-width: 950px) and (prefers-color-scheme: light)" srcset="./assets/tools-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tools-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/tools-light.svg">
   <img src="./assets/tools-dark.svg" width="100%" alt="Languages: Python, SQL, TypeScript, JavaScript, Java, C, C++. Data and BI: Pandas, NumPy, Scikit-learn, Power BI, DAX, Excel VBA, OpenPyXL. GenAI: LangChain, LlamaIndex, RAG, FAISS, Weaviate, AWS Bedrock. Apps and databases: FastAPI, React, MySQL, PostgreSQL, SQLite, Git. Familiar with: Next.js, Node.js, Docker, Tableau.">
