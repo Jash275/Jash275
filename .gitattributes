@@ -1,2 +1,3 @@
 # generated with LF, so a rebuild never shows as changed on Windows
 assets/*.svg text eol=lf
+play/** text eol=lf

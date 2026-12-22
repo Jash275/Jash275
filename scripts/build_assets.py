@@ -6,13 +6,9 @@ and images cannot load web fonts.
 import random
 from functools import cache
 from heapq import heappop, heappush
-from html import escape
-from math import pi
-from pathlib import Path
 
-import uharfbuzz as hb
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
+from art import ROOT, THEMES, Route, Scene, document, num, panel, snake, text, text_width
+from scenes import SCENES, shelf
 
 # ---------------------------------------------------------------- content ---
 ACCOUNTS, EXCEPTIONS, EX_EMPLOYEES, PER_SQUARE = 2398, 1065, 389, 7
@@ -29,30 +25,48 @@ HERO = {
         ("clean", "Clean", ACCOUNTS - EXCEPTIONS),
     ],
 }
-CARDS = {
+# side is where the scene stands on desktop. crop trims that much off the top and bottom of the scene.
+STRIPS = {
+    "lineup": {
+        "side": "right", "title": "Four accounts.", "crop": 50,
+        "lines": ["Would you catch them all?"], "button": "Start the audit",
+        "scene": "A snake inspects four ID badges one by one.",
+    },
     "audit": {
-        "title": "IT access audit",
-        "lines": ["Tested all 2,398 accounts and scored every", "exception on a 5 by 5 risk matrix."],
-        "stack": "Power BI, DAX, Excel",
+        "side": "left", "title": "IT access audit", "number": "1,065", "unit": "exceptions",
+        "lines": ["Every one of 2,398 accounts tested,", "every exception scored for risk."],
+        "tools": "Power BI, DAX, Excel",
+        "scene": "A snake lets valid ID badges pass and pulls down the badge of someone who has left.",
     },
     "anomaly": {
-        "title": "Financial anomaly detection",
-        "lines": ["SQL audit queries and an Isolation Forest", "over 217,441 transactions."],
-        "stack": "MySQL, Python, Scikit-learn, Power BI",
+        "side": "right", "title": "Financial anomaly detection", "number": "217,441", "unit": "transactions",
+        "lines": ["SQL checks and an Isolation Forest", "mark the unusual ones for review."],
+        "tools": "MySQL, Python, Scikit-learn, Power BI",
+        "scene": "A snake follows a line of transactions and rears up at the unusual one.",
     },
     "pipeline": {
-        "title": "Data quality pipeline",
-        "lines": ["Cleans raw retail exports and logs why", "rows were dropped."],
-        "stack": "Python, Pandas, OpenPyXL",
+        "side": "left", "title": "Data quality pipeline", "number": "397,884", "unit": "valid rows",
+        "lines": ["Cleaned from 541,909 raw rows, with a", "reason logged for what was dropped."],
+        "tools": "Python, Pandas, OpenPyXL",
+        "scene": "A snake swallows crooked squares and neat ones come out. Broken ones drop into a bin.",
     },
     "traceability": {
-        "title": "Automotive line traceability",
-        "lines": ["Simulated MES: 600 units built, 592 packed,", "8 scrapped by quality checks."],
-        "stack": "Python, SQL, SQLite",
+        "side": "right", "title": "Automotive line traceability", "number": "592", "unit": "of 600 units packed",
+        "lines": ["A simulated assembly line. The other", "8 were scrapped by quality checks."],
+        "tools": "Python, SQL, SQLite",
+        "scene": "A snake carries a wheel past six stations and waits at the torque station for a green light.",
+    },
+    "research": {
+        "side": "left", "title": "Research paper", "crop": 50,
+        "lines": ["Hybrid legal summarization and", "RAG-based Q&A, co-authored and", "accepted at ISICVA 2026."],
+        "scene": "A snake slips between document pages and brings one line to a question mark, which becomes a check.",
+    },
+    "asleep": {
+        "side": "right", "title": "All 2,398 checked.",
+        "lines": ["Open to internships and", "entry-level roles."],
+        "scene": "The snake is curled up asleep.",
     },
 }
-ROWS_IN, ROWS_OUT = 541909, 397884
-STATIONS = ["Load", "Press", "Torque", "Caliper", "Inspect", "Pack"]
 BUTTONS = ["Portfolio", "Resume", "LinkedIn", "Email"]  # the first one is filled
 TOOLS = {
     "Languages": ["Python", "SQL", "TypeScript", "JavaScript", "Java", "C", "C++"],
@@ -63,86 +77,26 @@ TOOLS = {
 }
 TRACE = 0.3  # opacity of a square the snake has eaten
 
-THEMES = {
-    "dark": {
-        "panel": "#18181b", "border": "#3f3f46", "text": "#fafafa", "muted": "#a1a1aa",
-        "bright": "#33e092", "mid": "#0b8a5c", "clean": "#29292e",
-        "chip": "#27272a", "warning": "#fbbf24",
-    },
-    "light": {
-        "panel": "#ffffff", "border": "#d4d4d8", "text": "#27272a", "muted": "#52525b",
-        "bright": "#047857", "mid": "#5fd3a6", "clean": "#ececef",
-        "chip": "#f4f4f5", "warning": "#b45309",
-    },
-}
-
-# ------------------------------------------------------------------- text ---
-ROOT = Path(__file__).resolve().parent.parent
-FONT_DIR = ROOT / "scripts" / "fonts"
-OUT = ROOT / "assets"
-
-
-def load_font(filename, **axes):
-    font = hb.Font(hb.Face(hb.Blob.from_file_path(str(FONT_DIR / filename))))
-    if axes:
-        font.set_variations(axes)
-    return font
-
-
-FONTS = {
-    "title": load_font("SairaSemiCondensed-Bold.ttf"),
-    "regular": load_font("Inter-Variable.ttf", wght=400),
-    "semibold": load_font("Inter-Variable.ttf", wght=600),
-}
-
-
-def num(value):
-    return f"{value:.2f}".rstrip("0").rstrip(".")
-
-
-def shape(string, font):
-    buf = hb.Buffer()
-    buf.add_str(string)
-    buf.guess_segment_properties()
-    hb.shape(font, buf)
-    for info in buf.glyph_infos:
-        if info.codepoint == 0:
-            raise ValueError(f"Missing glyph {string[info.cluster]!r} in {string!r}")
-    return list(zip(buf.glyph_infos, buf.glyph_positions))
-
-
-def text_width(string, size, font):
-    return sum(p.x_advance for _, p in shape(string, FONTS[font])) * size / FONTS[font].face.upem
-
-
-def text(string, x, y, size, font, fill, limit, anchor="start"):
-    """Draw one line with its baseline at y. Fails if it leaves the span `limit`."""
-    width = text_width(string, size, font)
-    if anchor == "end":
-        x -= width
-    if x < limit[0] - 0.5 or x + width > limit[1] + 0.5:
-        raise ValueError(f"{string!r} spans {x:.0f} to {x + width:.0f}, allowed {limit}")
-    scale = size / FONTS[font].face.upem
-    pen = SVGPathPen(None, ntos=lambda v: num(round(v, 1)))
-    for info, pos in shape(string, FONTS[font]):
-        glyph_pen = TransformPen(
-            pen, (scale, 0, 0, -scale, x + pos.x_offset * scale, y - pos.y_offset * scale))
-        FONTS[font].draw_glyph_with_pen(info.codepoint, glyph_pen)
-        x += pos.x_advance * scale
-    return f'<path fill="{fill}" d="{pen.getCommands()}"/>'
-
-
 # ------------------------------------------------------------------- grid ---
-STEP, SEGMENTS = 0.085, 7
+SEGMENTS, MAX_LOOP, SEEDS = 7, 34, 24
 MOVES = ((1, 0), (0, 1), (-1, 0), (0, -1))  # clockwise, so index * 90 is the heading
-SEEDS = 40
+NAME = """
+####..##...###.#..#
+...#.#..#.#....#..#
+...#.#..#.#....#..#
+...#.####..##..####
+...#.#..#....#.#..#
+#..#.#..#....#.#..#
+.##..#..#.###..#..#
+""".split()
+LETTER_ENDS = (4, 9, 14, 19)  # columns where J, A, S and H stop
 
 
-def nearest(start, heading, goals, blocked, cols, rows):
-    """Shortest path to the nearest goal; between equal lengths, the one with fewest turns."""
+def nearest(start, heading, goals, blocked, costly, allowed):
+    """Cheapest path to the nearest goal; between equal costs, the one with fewest turns."""
     queue, seen = [(0, 0, start, heading, ())], set()
     while queue:
-        length, turns, cell, facing, path = heappop(queue)
+        cost, turns, cell, facing, path = heappop(queue)
         if cell in goals and path:
             return list(path)
         if (cell, facing) in seen:
@@ -150,8 +104,8 @@ def nearest(start, heading, goals, blocked, cols, rows):
         seen.add((cell, facing))
         for i, (dx, dy) in enumerate(MOVES):
             nxt = (cell[0] + dx, cell[1] + dy)
-            if 0 <= nxt[0] < cols and 0 <= nxt[1] < rows and nxt not in blocked:
-                heappush(queue, (length + 1, turns + (i != facing), nxt, i, path + (nxt,)))
+            if nxt in allowed and nxt not in blocked:
+                heappush(queue, (cost + (40 if nxt in costly else 1), turns + (i != facing), nxt, i, path + (nxt,)))
     return None
 
 
@@ -159,123 +113,85 @@ def heading_of(a, b):
     return MOVES.index((b[0] - a[0], b[1] - a[1]))
 
 
-def try_seed(seed, cols, rows):
-    """Return (greens in random order, looped path), or None if the snake gets stuck."""
-    rng, start = random.Random(seed), (0, rows // 2)
-    cells = [(c, r) for c in range(cols) for r in range(rows) if (c, r) != start]
-    # Weighted draw: sparse on the left, denser on the right.
-    keys = {cell: rng.random() ** (1 / (0.35 + cell[0] / cols)) for cell in cells}
-    greens = sorted(cells, key=keys.get, reverse=True)[:round(EXCEPTIONS / PER_SQUARE)]
-    rng.shuffle(greens)
+def try_seed(seed, cols, rows, name_at):
+    """Return (letters, mid squares, looped path), or None if the snake gets stuck or spoils the name."""
+    rng, start = random.Random(seed), (0, rows // 2 if cols > 19 else 0)
+    left, top = name_at
+    bright = {(left + c, top + r) for r, line in enumerate(NAME) for c, mark in enumerate(line) if mark == "#"}
+    letters = [{b for b in bright if (LETTER_ENDS[i - 1] if i else 0) <= b[0] - left < end}
+               for i, end in enumerate(LETTER_ENDS)]
+    near_name = {(c, r) for c in range(left - 1, left + 20) for r in range(top - 1, top + 8)}
+    cells = {(c, r) for c in range(cols) for r in range(rows)}
+    # The name spans the whole grid, so the snake may pass it through the margin outside.
+    allowed = cells | {(c, r) for c, r in near_name if -1 <= c <= cols and -1 <= r <= rows}
+    free = sorted(cells - near_name - {start})
+    # Weighted draw: sparser on the left.
+    keys = {cell: rng.random() ** (1 / (1.5 + cell[0] / cols)) for cell in free}
+    mid = set(sorted(free, key=keys.get, reverse=True)[:round(EXCEPTIONS / PER_SQUARE) - len(bright)])
 
-    path, left, last_meal = [start], set(greens), 0
-    while left or path[-1] != start:
-        heading = heading_of(*path[-2:]) if len(path) > 1 else 0
-        leg = nearest(path[-1], heading, left or {start}, set(path[-SEGMENTS:]), cols, rows)
-        if leg is None:
-            return None
-        path += leg
-        if left:
-            left.discard(path[-1])
+    path, last_meal = [start], 0
+    for goals in [set(mid), *map(set, letters), {start}]:
+        while goals:
+            heading = heading_of(*path[-2:]) if len(path) > 1 else 0
+            costly = bright - set(path) - goals
+            leg = nearest(path[-1], heading, goals, set(path[-SEGMENTS:]), costly, allowed)
+            if leg is None or costly & set(leg):
+                return None
+            path += leg
+            goals -= set(leg)
+        if path[-1] != start:
             last_meal = len(path) - 1
     # The body must stay clear of the head across the loop seam as well,
     # and the last square must be eaten before the grid refills at 97%.
     loop, steps = path[:-1], len(path) - 1
     clear = all(loop[i] != loop[i - k] for i in range(steps) for k in range(1, SEGMENTS + 1))
-    return (greens, path) if clear and last_meal / steps < 0.965 else None
+    return (letters, mid, path) if clear and last_meal / steps < 0.965 else None
 
 
 @cache
-def solve(cols, rows):
+def solve(cols, rows, name_at):
     """Shortest loop among the first SEEDS layouts: less wandering across empty squares."""
-    found = [r for seed in range(SEEDS) if (r := try_seed(seed, cols, rows))]
-    return min(found, key=lambda r: len(r[1]))
+    found = [r for seed in range(SEEDS) if (r := try_seed(seed, cols, rows, name_at))]
+    return min(found, key=lambda r: len(r[2]))
 
 
-def grid(cols, rows, x0, y0, pitch, size, theme):
+def grid(cols, rows, name_at, x0, y0, pitch, size, theme):
     """Return (css, svg) for the population grid and the snake."""
-    greens, path = solve(cols, rows)
-    bright = set(greens[:round(EX_EMPLOYEES / PER_SQUARE)])
+    letters, mid, path = solve(cols, rows, name_at)
+    bright = set().union(*letters)
     assert abs(cols * rows - ACCOUNTS / PER_SQUARE) < 1
-    assert len(set(greens)) == 152 and len(bright) == 56
+    assert [len(letter) for letter in letters] == [12, 16, 12, 16]
+    assert len(bright) == round(EX_EMPLOYEES / PER_SQUARE) == 56 and len(mid) == 96 and not bright & mid
 
-    # Route through the cell centres with rounded corners. It starts halfway along the
-    # first step, so the loop seam is always on a straight run.
-    steps, bend = len(path) - 1, pitch / 2
+    # The route starts halfway along the first step, so the loop seam is always on a straight run.
+    centres = [(x0 + size / 2 + c * pitch, y0 + size / 2 + r * pitch) for c, r in path]
+    seam = tuple((a + b) / 2 for a, b in zip(centres[0], centres[1]))
+    route = Route([seam, *centres[1:], seam], pitch / 2)
+    arrival = {}
+    for cell, distance in zip(path[1:], route.vertex[1:]):
+        arrival.setdefault(cell, distance)
+    scene, radius = Scene(min(MAX_LOOP, (len(path) - 1) * 0.085), 0), num(size * 0.18)
 
-    def point(cell, towards, distance):
-        return (f"{num(x0 + size / 2 + cell[0] * pitch + (towards[0] - cell[0]) * distance)} "
-                f"{num(y0 + size / 2 + cell[1] * pitch + (towards[1] - cell[1]) * distance)}")
-
-    route, travelled, arrival = "M" + point(path[0], path[1], bend), 0, {}
-    for i in range(1, steps + 1):
-        before, cell, after = path[i - 1], path[i], path[1] if i == steps else path[i + 1]
-        turn = (heading_of(cell, after) - heading_of(before, cell)) % 4
-        leg = bend * pi / 2 if turn else pitch
-        if turn:
-            route += (f"L{point(cell, before, bend)}A{num(bend)} {num(bend)} 0 0 {int(turn == 1)} "
-                      f"{point(cell, after, bend)}")
-        arrival.setdefault(cell, travelled + leg / 2)
-        travelled += leg
-    route += "L" + point(path[0], path[1], bend)
-    total, duration, radius = travelled, steps * STEP, num(size * 0.18)
-
-    css = [f".g,.b,.h{{animation:{duration:.3f}s linear infinite}}"]
     svg = [f'<pattern id="c" x="{num(x0)}" y="{num(y0)}" width="{pitch}" height="{pitch}" '
            f'patternUnits="userSpaceOnUse"><rect width="{size}" height="{size}" rx="{radius}" '
            f'fill="{theme["clean"]}"/></pattern><rect x="{num(x0)}" y="{num(y0)}" '
            f'width="{cols * pitch}" height="{rows * pitch}" fill="url(#c)"/>']
     # An eaten square fades to a trace, so the population stays readable all the way round.
-    for i, cell in enumerate(sorted(greens)):
-        eaten = (arrival[cell] - pitch / 2) / total * 100
-        css.append(f"@keyframes g{i}{{0%,{eaten:.2f}%{{opacity:1}}"
-                   f"{eaten + 0.3:.2f}%,97%{{opacity:{TRACE}}}100%{{opacity:1}}}}#g{i}{{animation-name:g{i}}}")
-        svg.append(f'<rect x="{num(x0 + cell[0] * pitch)}" y="{num(y0 + cell[1] * pitch)}" '
-                   f'width="{size}" height="{size}" rx="{radius}" '
-                   f'fill="{theme["bright" if cell in bright else "mid"]}" id="g{i}" class="g"/>')
-
-    # Body: stacked dashes on the route that all end at the head. The shorter ones are
-    # wider, which tapers the tail. The head follows the same route.
-    css.append(f"@keyframes b{{to{{stroke-dashoffset:{num(-total)}}}}}.b{{animation-name:b}}"
-               f'@keyframes h{{to{{offset-distance:100%}}}}.h{{offset-path:path("{route}");animation-name:h}}'
-               "@media (prefers-reduced-motion:reduce){.g,.b,.h{animation:none}#snake{display:none}}")
-    svg.append(f'<defs><path id="r" d="{route}"/></defs><g id="snake" fill="{theme["text"]}">'
-               f'<g fill="none" stroke="{theme["text"]}" stroke-linecap="round">')
-    layers = 10
-    for k in range(layers):
-        length = (SEGMENTS - 1) * pitch * (1 - 0.55 * k / (layers - 1))
-        width = size * (0.3 + 0.5 * k / (layers - 1))
-        svg.append(f'<use href="#r" class="b" stroke-width="{num(width)}" '
-                   f'stroke-dasharray="0 {num(total - length)} {num(length)} 0"/>')
-    long, wide = size * 1.3, size * 1.06
-    svg.append(f'</g><g class="h"><rect x="{num(-long / 2)}" y="{num(-wide / 2)}" width="{num(long)}" '
-               f'height="{num(wide)}" rx="{num(wide * 0.46)}"/>'
-               + "".join(f'<circle cx="{num(size * 0.24)}" cy="{num(side * size * 0.27)}" r="{num(size * 0.1)}" '
-                         f'fill="{theme["panel"]}"/>' for side in (-1, 1)) + "</g></g>")
-    return "".join(css), "".join(svg)
-
-
-# --------------------------------------------------------------- documents ---
-def document(width, height, label, body, css="", margin=(0, 0)):
-    """margin is transparent space (x, y) around the art: README images cannot have CSS gaps."""
-    mx, my = margin
-    full_width, full_height = width + 2 * mx, height + 2 * my
-    label = escape(label)
-    style = f"<style>{css}</style>" if css else ""
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-mx} {-my} {full_width} {full_height}" '
-            f'width="{full_width}" height="{full_height}" role="img" aria-label="{label}">'
-            f"<title>{label}</title>{style}{body}</svg>\n")
-
-
-def panel(width, height, theme, radius=20):
-    return (f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="{radius}" '
-            f'fill="{theme["panel"]}" stroke="{theme["border"]}" stroke-width="2"/>')
+    for cell in sorted(bright | mid):
+        eaten = (arrival[cell] - pitch / 2) / route.length * 100
+        fade = scene.animate({(0, eaten): "opacity:1", (eaten + 0.3, 97): f"opacity:{TRACE}", 100: "opacity:1"}, "linear")
+        svg.append(f'<rect{fade} x="{num(x0 + cell[0] * pitch)}" y="{num(y0 + cell[1] * pitch)}" '
+                   f'width="{size}" height="{size}" rx="{radius}" fill="{theme["bright" if cell in bright else "mid"]}"/>')
+    svg.append(snake(scene, route, {0: 0, 100: route.length}, size, (SEGMENTS - 1) * pitch, theme,
+                     easing="linear", closed=True, blink=(12, 37, 61, 84)))
+    return scene.style(".a{animation:none}#snake{display:none}"), "".join(svg)
 
 
 def hero_label():
     h = HERO
     return (f'{h["name"]}. {h["role"]}. {h["status"]}. {" ".join(h["tagline"])} '
             f'{h["caption"]} '
+            "A snake eats the green squares; the brightest ones spell JASH. "
             + ", ".join(f"{label}: {count:,}" for _, label, count in h["legend"]) + ".")
 
 
@@ -288,7 +204,7 @@ def swatch(color, x, y, size, theme):
 def hero_desktop(theme):
     x0, x1 = 54, 1226
     span, main, muted = (x0, x1), theme["text"], theme["muted"]
-    css, squares = grid(49, 7, x0, 242, 24, 20, theme)
+    css, squares = grid(49, 7, (15, 0), x0, 242, 24, 20, theme)
     body = [
         panel(1280, 560, theme),
         text(HERO["name"], x0, 116, 80, "title", main, span),
@@ -317,7 +233,7 @@ def hero_desktop(theme):
 def hero_mobile(theme):
     x0, x1 = 39.5, 680.5
     span, main, muted = (x0, x1), theme["text"], theme["muted"]
-    css, squares = grid(19, 18, x0, 332, 34, 29, theme)
+    css, squares = grid(19, 18, (0, 5), x0, 332, 34, 29, theme)
     body = [
         panel(720, 1190, theme),
         text(HERO["name"], x0, 100, 80, "title", main, span),
@@ -338,85 +254,49 @@ def hero_mobile(theme):
     return document(720, 1190, hero_label(), "".join(body), css)
 
 
-# ------------------------------------------------------------------ cards ---
-X0, X1 = 40, 740
+# ----------------------------------------------------------------- strips ---
+def strip_label(c):
+    fact = f'{c["number"]} {c["unit"]}. ' if "number" in c else ""
+    tools = f' Built with {c["tools"]}.' if "tools" in c else ""
+    action = f' {c["button"]}.' if "button" in c else ""
+    return f'{c["title"].rstrip(".")}. {fact}{c.get("text") or " ".join(c["lines"])}{tools}{action} {c["scene"]}'
 
 
-def bar(x, y, width, height, fill, radius=4):
-    return (f'<rect x="{num(x)}" y="{num(y)}" width="{num(width)}" height="{num(height)}" '
-            f'rx="{radius}" fill="{fill}"/>')
-
-
-def audit_visual(theme):
-    parts = [(EXCEPTIONS - EX_EMPLOYEES, ("Other", "exceptions"), theme["mid"]),
-             (EX_EMPLOYEES, ("Ex-employees",), theme["bright"]),
-             (ACCOUNTS - EXCEPTIONS, ("Clean",), theme["border"])]
-    starts = [X0]
-    for count, _, _ in parts:
-        starts.append(starts[-1] + count / ACCOUNTS * (X1 - X0))
-    out = []
-    for i, (count, label, fill) in enumerate(parts):
-        out.append(bar(starts[i], 84, starts[i + 1] - starts[i] - (4 if i < 2 else 0), 64, fill))
-        # The last label sits on the right edge: the narrow middle segment needs the room.
-        x, anchor = (X1, "end") if i == 2 else (starts[i], "start")
-        room = [(X0, starts[1] - 24), (starts[1], 600), (610, X1)][i]
-        out.append(text(f"{count:,}", x, 68, 40, "title", theme["text"], room, anchor))
-        out += [text(line, x, 178 + j * 29, 25, "regular", theme["muted"], room, anchor)
-                for j, line in enumerate(label)]
-    return "".join(out)
-
-
-def anomaly_visual(theme):
-    pitch, flagged = (X1 - X0 + 6) / 50, 33
-    out = [bar(X0 + i * pitch, 98 if i == flagged else 126, pitch - 6, 98 if i == flagged else 70,
-               theme["bright" if i == flagged else "border"], 2) for i in range(50)]
-    out.append(text("1 in 50 flagged for review", X0 + (flagged + 1) * pitch - 6, 76, 28, "semibold",
-                    theme["text"], (X0, X1), "end"))
-    return "".join(out)
-
-
-def pipeline_visual(theme):
-    out = []
-    for y, count, label, fill in ((66, ROWS_IN, "rows in", "border"), (156, ROWS_OUT, "valid rows out", "bright")):
-        value = f"{count:,}"
-        out += [text(value, X0, y, 32, "title", theme["text"], (X0, X1)),
-                text(label, X0 + text_width(value, 32, "title") + 10, y, 24, "regular", theme["muted"], (X0, X1)),
-                bar(X0, y + 14, count / ROWS_IN * (X1 - X0), 30, theme[fill])]
-    return "".join(out)
-
-
-def traceability_visual(theme):
-    held, radius, y = 2, 26, 124
-    xs = [X0 + 40 + i * (X1 - X0 - 80) / 5 for i in range(6)]
-    out = [f'<path d="M{num(a)} {y}H{num(b)}" stroke="{theme["bright" if i < held else "border"]}" stroke-width="6"/>'
-           for i, (a, b) in enumerate(zip(xs, xs[1:]))]
-    for i, (x, name) in enumerate(zip(xs, STATIONS)):
-        fill, line = ((theme["bright"], theme["bright"]) if i < held else
-                      (theme["warning"], theme["warning"]) if i == held else (theme["panel"], theme["border"]))
-        out.append(f'<circle cx="{num(x)}" cy="{y}" r="{radius}" fill="{fill}" stroke="{line}" stroke-width="6"/>')
-        if i < held:
-            out.append(f'<path d="M{num(x - 10)} {y + 1}l7 8l13 -16" fill="none" stroke="{theme["panel"]}" '
-                       'stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
-        if i == held:
-            out += [bar(x - 10, y - 12, 7, 24, theme["panel"], 1), bar(x + 3, y - 12, 7, 24, theme["panel"], 1)]
-        half = text_width(name, 23, "regular") / 2
-        out.append(text(name, x - half, 190, 23, "regular", theme["text" if i == held else "muted"],
-                        (x - 62, x + 62)))
-    note = "Unit held until torque passes"
-    half = text_width(note, 25, "semibold") / 2
-    out.append(text(note, xs[held] - half, 68, 25, "semibold", theme["warning"], (X0, X1)))
-    return "".join(out)
-
-
-def card(key, theme):
-    c = CARDS[key]
-    body = [panel(780, 452, theme), globals()[f"{key}_visual"](theme),
-            text(c["title"], X0, 274, 42, "title", theme["text"], (X0, X1))]
-    body += [text(line, X0, 320 + i * 36, 28, "regular", theme["text"], (X0, X1))
-             for i, line in enumerate(c["lines"])]
-    body.append(text(c["stack"], X0, 410, 25, "regular", theme["muted"], (X0, X1)))
-    return document(780, 452, f'{c["title"]}. {" ".join(c["lines"])} Built with {c["stack"]}.', "".join(body),
-                    margin=(8, 12))
+def strip(c, stage, theme, mobile):
+    """The scene on a solid stage, with the facts in c beside it (below it on a phone)."""
+    scene, art = stage
+    big, zoom, crop = "number" in c, 720 / 640 if mobile else 1, c.get("crop", 0)
+    tall = (400 - 2 * crop) * zoom
+    block = 42 * len(c["lines"]) + (92 if "button" in c else 0)
+    if mobile:
+        width, x, left, y = 720, 0, 40, tall + 62
+        height = tall + (316 if big else 100 + block)
+    else:
+        width, height, right = 1280, tall, c["side"] == "right"
+        x, left = (640, 60) if right else (0, 700)
+        y = 92 if big else (height - 58 - block) / 2 + 46
+    span = (left, left + (640 if mobile else 530))
+    body = (f'<clipPath id="p"><rect x="1" y="1" width="{width - 2}" height="{num(height - 2)}" rx="20"/></clipPath>'
+            f'<clipPath id="w"><rect width="640" height="{400 - 2 * crop}"/></clipPath>' + panel(width, round(height), theme)
+            + f'<g clip-path="url(#p)"><g transform="translate({x} 0) scale({zoom})" clip-path="url(#w)">'
+            f'<rect width="640" height="400" fill="{theme["mid"]}"/><g transform="translate(0 {-crop})">{art}</g></g></g>')
+    size = 44 if big else 54
+    body += text(c["title"], left, y, size, "title", theme["text"], span)
+    if big:
+        y += 92 if mobile else 104
+        body += (text(c["number"], left, y, 92, "title", theme["bright"], span)
+                 + text(c["unit"], left + text_width(c["number"], 92, "title") + 16, y, 30, "semibold", theme["text"], span))
+    y += 14 if big else 8
+    for line in c["lines"]:
+        y += 38 if big else 42
+        body += text(line, left, y, 28 if big else 31, "regular", theme["text"], span)
+    if big:
+        body += text(c["tools"], left, y + 56 - 6 * mobile, 26 if mobile else 24, "regular", theme["muted"], span)
+    if "button" in c:
+        wide = text_width(c["button"], 28, "semibold") + 56
+        body += (f'<rect x="{left}" y="{num(y + 30)}" width="{num(wide)}" height="62" rx="12" fill="{theme["bright"]}"/>'
+                 + text(c["button"], left + 28, y + 71, 28, "semibold", theme["panel"], span))
+    return document(width, round(height), strip_label(c), body, scene.style(), margin=(0, 8))
 
 
 # ------------------------------------------------------ buttons and tools ---
@@ -430,29 +310,12 @@ def button(label, theme):
 
 
 def tools(theme, mobile):
-    width, margin, size = (720, 40, 28) if mobile else (1280, 54, 23)
-    height, pad, gap = size + 28, 18 if mobile else 14, 12 if mobile else 10
-    left = margin if mobile else 308
-    y, body = 44, []
-    for group, names in TOOLS.items():
-        if mobile:
-            body.append(text(group, margin, y + 28, 30, "semibold", theme["text"], (margin, width - margin)))
-            y += 48
-        else:
-            body.append(text(group, margin, y + 34, 24, "semibold", theme["text"], (margin, left - 12)))
-        x = left
-        for name in names:
-            chip = text_width(name, size, "regular") + 2 * pad
-            if x + chip > width - margin:
-                x, y = left, y + height + gap
-            body += [bar(x, y, chip, height, theme["chip"], 8),
-                     text(name, x + pad, y + height / 2 + size * 0.36, size, "regular", theme["text"],
-                          (left, width - margin))]
-            x += chip + gap
-        y += height + (36 if mobile else 22)
-    total = y + (44 - 36 if mobile else 44 - 22)
+    scene, art, width, height = shelf(theme, TOOLS, mobile)
     label = "Tools. " + ". ".join(f"{group}: {', '.join(names)}" for group, names in TOOLS.items()) + "."
-    return document(width, total, label, panel(width, total, theme) + "".join(body))
+    return document(width, height, label, panel(width, height, theme) + art, scene.style())
+
+
+OUT = ROOT / "assets"
 
 
 def main():
@@ -463,7 +326,8 @@ def main():
             "hero-mobile": hero_mobile(theme),
             "tools": tools(theme, mobile=False),
             "tools-mobile": tools(theme, mobile=True),
-            **{f"card-{key}": card(key, theme) for key in CARDS},
+            **{f"scene-{key}": strip(c, SCENES[key](theme), theme, mobile=False) for key, c in STRIPS.items()},
+            **{f"scene-{key}-mobile": strip(c, SCENES[key](theme), theme, mobile=True) for key, c in STRIPS.items()},
             **{f"button-{label.lower()}": button(label, theme) for label in BUTTONS},
         }
         for name, svg in files.items():
