@@ -1,0 +1,39 @@
+# Row 3 of 4
+
+**Spit the row out if:**
+- the invoice starts with C, which means cancelled
+- the customer number is missing
+- the quantity or the price is zero or less
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./card-3-mobile-dark.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./card-3-mobile-light.svg">
+  <source media="(min-width: 768px) and (max-width: 950px) and (prefers-color-scheme: dark)" srcset="./card-3-mobile-dark.svg">
+  <source media="(min-width: 768px) and (max-width: 950px) and (prefers-color-scheme: light)" srcset="./card-3-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./card-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./card-3-light.svg">
+  <img src="./card-3-dark.svg" width="100%" alt="Garden candle. Invoice: 536590. Quantity: 1. Price: 0.85. Customer: 15100."></picture>
+</p>
+
+<p>
+<a href="./363e3ace.md#answer">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../shared/swallow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../shared/swallow-light.svg">
+  <img src="../shared/swallow-dark.svg" height="58" alt="Swallow"></picture></a>
+<a href="./6859b324.md#answer">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../shared/spit-it-out-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../shared/spit-it-out-light.svg">
+  <img src="../shared/spit-it-out-dark.svg" height="58" alt="Spit it out"></picture></a>
+</p>
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../shared/progress-4-1-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../shared/progress-4-1-1-light.svg">
+  <img src="../shared/progress-4-1-1-dark.svg" height="56" alt="1 right, 1 wrong, 2 left."></picture>
+</p>
+
+Made-up examples. The rules come from my real project. [Back to profile](https://github.com/Jash275)

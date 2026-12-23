@@ -34,7 +34,7 @@
 </p>
 
 <p align="center">
-<a href="./play/case-1.md">
+<a href="./play/start.md#choose-a-game">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/scene-lineup-mobile-dark.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/scene-lineup-mobile-light.svg">
@@ -42,8 +42,10 @@
   <source media="(min-width: 768px) and (max-width: 950px) and (prefers-color-scheme: light)" srcset="./assets/scene-lineup-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/scene-lineup-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/scene-lineup-light.svg">
-  <img src="./assets/scene-lineup-dark.svg" width="100%" alt="Four accounts. Would you catch them all? Start the audit. A snake inspects four ID badges one by one."></picture></a>
+  <img src="./assets/scene-lineup-dark.svg" width="100%" alt="The snake is hungry. Five short games. Choose a game. A snake sniffs at a badge, payments, a sales row, a gauge and a page."></picture></a>
 </p>
+
+Every game shows its rule and an example first. No sign-in needed.
 
 I'm a final-year Information Technology student at Dwarkadas J. Sanghvi College of Engineering, Mumbai, with Honors in DevOps (GPA 8.99/10), building audit analytics, anomaly detection and retrieval-based Q&A systems. In mid-2026 I interned as a Data Analyst at Color Papers India, working with SQL, Excel and Power BI.
 
@@ -59,6 +61,14 @@ I'm a final-year Information Technology student at Dwarkadas J. Sanghvi College 
   <source media="(prefers-color-scheme: dark)" srcset="./assets/scene-audit-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/scene-audit-light.svg">
   <img src="./assets/scene-audit-dark.svg" width="100%" alt="IT access audit. 1,065 exceptions. Every one of 2,398 accounts tested, every exception scored for risk. Built with Power BI, DAX, Excel. A snake lets valid ID badges pass and pulls down the badge of someone who has left."></picture></a>
+<a href="./play/audit/start.md#eat-or-leave">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./play/shared/play-audit-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./play/shared/play-audit-light.svg">
+  <img src="./play/shared/play-audit-dark.svg" height="48" alt="Play: Eat or leave?"></picture></a>
+</p>
+
+<p align="center">
 <a href="https://jashjivani.dev/projects/financial-anomaly-detection-audit-dashboard">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/scene-anomaly-mobile-dark.svg">
@@ -68,6 +78,14 @@ I'm a final-year Information Technology student at Dwarkadas J. Sanghvi College 
   <source media="(prefers-color-scheme: dark)" srcset="./assets/scene-anomaly-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/scene-anomaly-light.svg">
   <img src="./assets/scene-anomaly-dark.svg" width="100%" alt="Financial anomaly detection. 217,441 transactions. SQL checks and an Isolation Forest mark the unusual ones for review. Built with MySQL, Python, Scikit-learn, Power BI. A snake follows a line of transactions and rears up at the unusual one."></picture></a>
+<a href="./play/anomaly/start.md#bite-the-odd-one">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./play/shared/play-anomaly-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./play/shared/play-anomaly-light.svg">
+  <img src="./play/shared/play-anomaly-dark.svg" height="48" alt="Play: Bite the odd one"></picture></a>
+</p>
+
+<p align="center">
 <a href="https://jashjivani.dev/projects/data-quality-kpi-automation-pipeline">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/scene-pipeline-mobile-dark.svg">
@@ -77,6 +95,14 @@ I'm a final-year Information Technology student at Dwarkadas J. Sanghvi College 
   <source media="(prefers-color-scheme: dark)" srcset="./assets/scene-pipeline-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/scene-pipeline-light.svg">
   <img src="./assets/scene-pipeline-dark.svg" width="100%" alt="Data quality pipeline. 397,884 valid rows. Cleaned from 541,909 raw rows, with a reason logged for what was dropped. Built with Python, Pandas, OpenPyXL. A snake swallows crooked squares and neat ones come out. Broken ones drop into a bin."></picture></a>
+<a href="./play/quality/start.md#swallow-or-spit">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./play/shared/play-quality-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./play/shared/play-quality-light.svg">
+  <img src="./play/shared/play-quality-dark.svg" height="48" alt="Play: Swallow or spit?"></picture></a>
+</p>
+
+<p align="center">
 <a href="https://jashjivani.dev/projects/automotive-mes-traceability-analytics">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/scene-traceability-mobile-dark.svg">
@@ -86,6 +112,11 @@ I'm a final-year Information Technology student at Dwarkadas J. Sanghvi College 
   <source media="(prefers-color-scheme: dark)" srcset="./assets/scene-traceability-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/scene-traceability-light.svg">
   <img src="./assets/scene-traceability-dark.svg" width="100%" alt="Automotive line traceability. 592 of 600 units packed. A simulated assembly line. The other 8 were scrapped by quality checks. Built with Python, SQL, SQLite. A snake carries a wheel past six stations and waits at the torque station for a green light."></picture></a>
+<a href="./play/traceability/start.md#go-or-hold">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./play/shared/play-traceability-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./play/shared/play-traceability-light.svg">
+  <img src="./play/shared/play-traceability-dark.svg" height="48" alt="Play: Go or hold?"></picture></a>
 </p>
 
 Source code: [IT access audit](https://github.com/Jash275/IT-Audit-User-Access-Control-Analysis), [Financial anomaly detection](https://github.com/Jash275/Financial-Anomaly-Detection), [Data quality pipeline](https://github.com/Jash275/Excel-Automation-Data-Cleaning-Pipeline), [Automotive line traceability](https://github.com/Jash275/Automotive-MES-Traceability-Analytics)
@@ -100,6 +131,11 @@ Source code: [IT access audit](https://github.com/Jash275/IT-Audit-User-Access-C
   <source media="(prefers-color-scheme: dark)" srcset="./assets/scene-research-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/scene-research-light.svg">
   <img src="./assets/scene-research-dark.svg" width="100%" alt="Research paper. Hybrid legal summarization and RAG-based Q&A, co-authored and accepted at ISICVA 2026. A snake slips between document pages and brings one line to a question mark, which becomes a check."></picture></a>
+<a href="./play/research/start.md#fetch-the-right-line">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./play/shared/play-research-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./play/shared/play-research-light.svg">
+  <img src="./play/shared/play-research-dark.svg" height="48" alt="Play: Fetch the right line"></picture></a>
 </p>
 
 <p align="center">

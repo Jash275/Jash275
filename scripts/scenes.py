@@ -4,9 +4,10 @@ Every function returns (scene, svg). Times are percents of the scene's loop.
 """
 from math import cos, pi, sin
 
-from art import Route, Scene, num, snake, snake_head, text, text_width
+from art import THEMES, Route, Scene, num, snake, snake_head, text, text_width
 
 W, H = 640, 400
+MARK = THEMES["dark"]["bright"]  # what a game marks as deciding, in both themes
 
 
 def rect(x, y, w, h, fill, r=6, extra=""):
@@ -149,6 +150,12 @@ def station_icons(theme):
             line("M-16 -8L0 -16L16 -8V11L0 18L-16 11zM-16 -8L0 0L16 -8M0 0V18", ink, 4.5)]
 
 
+def wheel(theme):
+    return (circle(0, 0, 33, theme["panel"])
+            + "".join(circle(20 * cos(a * 2 * pi / 5), 20 * sin(a * 2 * pi / 5), 5, theme["mid"]) for a in range(5))
+            + circle(0, 0, 8, theme["bright"]))
+
+
 def traceability(theme):
     s = Scene(10, 44, 14)
     size, floor, back = 46, 326, 104  # the wheel rides this far behind the head
@@ -182,11 +189,8 @@ def traceability(theme):
             amber = s.animate({(0, 32): "opacity:0", (32.5, 59.5): "opacity:1", (60, 100): "opacity:0"})
             svg += circle(x, 126, 11, theme["warning"], amber)
     twist = s.animate({(0, 39): "transform:rotate(0deg)", (53, 100): "transform:rotate(360deg)"})
-    tyre = (f"<g{twist}>" + circle(0, 0, 33, theme["panel"])
-            + "".join(circle(20 * cos(a * 2 * pi / 5), 20 * sin(a * 2 * pi / 5), 5, theme["mid"]) for a in range(5))
-            + circle(0, 0, 8, theme["bright"]) + "</g>")
-    wheel = s.follow(route, {at: d - back for at, d in moves.items()}, "linear")
-    svg += (f'<g{wheel}><g transform="translate(0 -52)">{tyre}</g></g>'
+    carried = s.follow(route, {at: d - back for at, d in moves.items()}, "linear")
+    svg += (f'<g{carried}><g transform="translate(0 -52)"><g{twist}>{wheel(theme)}</g></g></g>'
             + snake(s, route, moves, size, 330, theme, easing="linear", taper=.3, blink=(36, 57),
                     look={(0, 31): (0, 0), (35, 58): (-.05, -.1), (62, 100): (0, 0)}))
     return s, svg
@@ -240,11 +244,24 @@ def asleep(theme):
     return s, svg
 
 
-def lineup(theme, case=None):
-    """Four badges on a rail. The snake inspects them all, or waits under one case of the game."""
-    s, xs, size, length = Scene(11, 53, 10), [92, 244, 396, 548], 44, 300
-    route = Route([(-700, 322)] + [p for x in xs for p in ((x - 76, 322), (x - 34, 280), (x + 40, 280))]
-                  + [(624, 322), (1400, 322)], 40)
+def icon(theme, game, paper="panel", ink="mid"):
+    """A small picture for each game, centred on the origin. paper and ink are swapped to draw it on a card."""
+    paper, ink = theme[paper], theme[ink]
+    return {
+        "audit": f'<g transform="scale(.8)">{badge(theme, False)}</g>',
+        "anomaly": "".join(circle(dx, dy, r, c) for dx, dy, r, c in ((-42, 16, 15, paper), (0, 16, 15, paper), (42, -14, 24, MARK))),
+        "quality": rect(-58, -32, 116, 64, paper, 8) + "".join(rect(-46 + i * 34, -4, 24, 9, ink, 4) for i in range(3)) + rect(-46, -20, 58, 9, ink, 4),
+        "traceability": line("M-42 24A42 42 0 0 1 42 24", paper, 12) + line("M0 24L20 -8", paper, 9),
+        "research": rect(-36, -48, 72, 96, paper, 8) + "".join(rect(-24, -34 + i * 17, 48 if i % 2 else 34, 8, MARK if i == 2 else ink, 4) for i in range(5)),
+    }[game]
+
+
+def lineup(theme):
+    """One card for each game on a rail. The hungry snake sniffs at them all."""
+    s, xs, size, length = Scene(12, 48, 10), [70, 195, 320, 445, 570], 44, 300
+    games = ["audit", "anomaly", "quality", "traceability", "research"]
+    route = Route([(-700, 322)] + [p for x in xs for p in ((x - 58, 322), (x - 26, 280), (x + 32, 280))]
+                  + [(636, 322), (1400, 322)], 34)
 
     def under(x):
         low, high = 0, route.length
@@ -252,28 +269,21 @@ def lineup(theme, case=None):
             mid = (low + high) / 2
             low, high = (mid, high) if route.at(mid)[0] < x else (low, mid)
         return low
-    stops = [(8, 18), (28, 38), (48, 60), (70, 80)]
+    stops = [(8, 15), (24, 31), (40, 52), (61, 68), (77, 84)]
     svg = line(f"M-20 78H{W + 20}", theme["panel"], 8)
-    for i, x in enumerate(xs):
-        current = case == i + 1
-        fill, ink = (theme["bright"], theme["panel"]) if current else (theme["panel"], theme["mid"])
-        card = (line("M0 0V26", theme["panel"], 5) + rect(-48, 24, 96, 124, fill, 12) + rect(-13, 32, 26, 7, theme["mid"], 3.5)
-                + text("?", -text_width("?", 72, "title") / 2, 118, 72, "title", ink, (-40, 40)))
-        swing = ""
-        if case is None:
-            start, stop = stops[i]
-            swing = s.animate({(0, start): "transform:none", start + 2.5: "transform:rotate(-5deg)",
-                               start + 5.5: "transform:rotate(4deg)", (stop, 100): "transform:none"})
-        done = ' opacity=".35"' if case and i + 1 < case else ""
-        svg += f'<g transform="translate({x} 78)"{done}><g{swing}>{card}</g></g>'
-    up = (.04, -.13)
-    if case:
-        moves, face = {(0, 100): under(xs[case - 1] + 12)}, {"look": {(0, 100): up}, "tongue": (30,), "blink": (12, 55, 82)}
-    else:
-        moves = {0: under(-40)} | {at: under(x + 12) for at, x in zip(stops, xs)} | {(99.5, 100): under(W + length + 40)}
-        looks = {at: up for at in [(a, b - 1) for a, b in stops]} | {(0, 5): (0, 0), 23: (0, 0), 43: (0, 0), 65: (0, 0), (84, 100): (0, 0)}
-        face = {"look": dict(sorted(looks.items(), key=lambda f: f[0] if isinstance(f[0], int) else f[0][0])), "tongue": (54,), "blink": (13, 33, 75)}
-    return s, svg + snake(s, route, moves, size, length, theme, **face)
+    for x, game, (start, stop) in zip(xs, games, stops):
+        if game == "audit":
+            card = f'<g transform="translate(0 86)">{badge(theme, False)}</g>'
+        else:
+            card = rect(-48, 24, 96, 124, theme["panel"], 12) + f'<g transform="translate(0 88) scale(.66)">{icon(theme, game, "mid", "panel")}</g>'
+        swing = s.animate({(0, start): "transform:none", start + 2: "transform:rotate(-5deg)",
+                           start + 4.5: "transform:rotate(4deg)", (stop, 100): "transform:none"})
+        svg += f'<g transform="translate({x} 78)"><g{swing}>{line("M0 0V26", theme["panel"], 5)}{card}</g></g>'
+    moves = {0: under(-40)} | {at: under(x + 10) for at, x in zip(stops, xs)} | {(99.5, 100): under(W + length + 40)}
+    looks = {(0, 5): (0, 0)}
+    for n, (start, stop) in enumerate(stops):
+        looks |= {(start, stop - 1): (.04, -.13), stop + 4 if n < 4 else (stop + 4, 100): (0, 0)}
+    return s, svg + snake(s, route, moves, size, length, theme, look=looks, tongue=(44,), blink=(12, 28, 64, 80))
 
 
 def shelf(theme, groups, mobile=False):

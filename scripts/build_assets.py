@@ -28,9 +28,9 @@ HERO = {
 # side is where the scene stands on desktop. crop trims that much off the top and bottom of the scene.
 STRIPS = {
     "lineup": {
-        "side": "right", "title": "Four accounts.", "crop": 50,
-        "lines": ["Would you catch them all?"], "button": "Start the audit",
-        "scene": "A snake inspects four ID badges one by one.",
+        "side": "right", "title": "The snake is hungry.", "crop": 50,
+        "lines": ["Five short games."], "button": "Choose a game",
+        "scene": "A snake sniffs at a badge, payments, a sales row, a gauge and a page.",
     },
     "audit": {
         "side": "left", "title": "IT access audit", "number": "1,065", "unit": "exceptions",
@@ -300,9 +300,8 @@ def strip(c, stage, theme, mobile):
 
 
 # ------------------------------------------------------ buttons and tools ---
-def button(label, theme):
+def button(label, theme, filled=False):
     width = round(text_width(label, 17, "semibold")) + 40
-    filled = label == BUTTONS[0]
     fill, line = (theme["bright"],) * 2 if filled else (theme["chip"], theme["border"])
     body = (f'<rect x="0.5" y="0.5" width="{width - 1}" height="39" rx="8" fill="{fill}" stroke="{line}"/>'
             + text(label, 20, 26, 17, "semibold", theme["panel" if filled else "text"], (20, width - 19)))
@@ -328,7 +327,7 @@ def main():
             "tools-mobile": tools(theme, mobile=True),
             **{f"scene-{key}": strip(c, SCENES[key](theme), theme, mobile=False) for key, c in STRIPS.items()},
             **{f"scene-{key}-mobile": strip(c, SCENES[key](theme), theme, mobile=True) for key, c in STRIPS.items()},
-            **{f"button-{label.lower()}": button(label, theme) for label in BUTTONS},
+            **{f"button-{label.lower()}": button(label, theme, label == BUTTONS[0]) for label in BUTTONS},
         }
         for name, svg in files.items():
             assert len(svg) < 200_000, f"{name} is over 200 KB"
