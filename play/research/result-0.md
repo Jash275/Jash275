@@ -34,3 +34,5 @@ Some of these are tricky on purpose. You know the rule now, so a second try goes
 </p>
 
 Made-up examples. They show the idea behind my paper. [Back to profile](https://github.com/Jash275)
+
+<br><br><br><br><br><br><br><br>

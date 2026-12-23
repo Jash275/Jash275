@@ -61,3 +61,5 @@ First, an example. It gives the number of days. B and C only share a word with t
 <sub>The example does not count.</sub>
 
 Made-up examples. They show the idea behind my paper. [Back to profile](https://github.com/Jash275)
+
+<br><br><br><br><br><br><br><br>

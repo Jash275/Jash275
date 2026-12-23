@@ -22,3 +22,5 @@ Four of these are close together, and one is not. Press **96,000**.<br clear="le
 <sub>The example does not count.</sub>
 
 Made-up examples. The rules come from my real project. [Back to profile](https://github.com/Jash275)
+
+<br><br><br><br><br><br><br><br>

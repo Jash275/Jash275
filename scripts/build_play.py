@@ -206,6 +206,8 @@ FULL = {**STRIPS["asleep"], "side": "left", "title": "Full and asleep.", "lines"
 PROFILE = "https://github.com/Jash275"
 PHONE = ("(max-width: 600px) and ", "(min-width: 768px) and (max-width: 950px) and ")
 OUT = ROOT / "play"
+# GitHub scrolls to the heading before the pictures load. Without this space the page is still too short to get there.
+ROOM = "\n\n" + "<br>" * 8 + "\n"
 
 
 # ---------------------------------------------------------- page building ---
@@ -318,7 +320,7 @@ def rule(g):
 
 
 def page(g, *parts):
-    return "\n\n".join([*parts, f'{g["note"]} [Back to profile]({PROFILE})']) + "\n"
+    return "\n\n".join([*parts, f'{g["note"]} [Back to profile]({PROFILE})']) + ROOM
 
 
 def example_page(g, title, opening, hint):
@@ -375,7 +377,7 @@ def menu_page():
                       + picture(f'./shared/menu-{g["key"]}', menu_label(g), 'width="100%"', phone=True) + "</a>" for g in GAMES)
     return (f"# Choose a game\n\n**How to play**\n\n1. Read the rule.\n2. Try the example.\n3. Then your answers count.\n\n"
             f'New here? Start with [{first["name"]}](./{first["key"]}/start.md#{slug(first["name"])})\n\n'
-            f"<p>\n{games}\n</p>\n\n[Back to profile]({PROFILE})\n")
+            f"<p>\n{games}\n</p>\n\n[Back to profile]({PROFILE}){ROOM}")
 
 
 def full_page():
@@ -384,7 +386,7 @@ def full_page():
             + f"\n</p>\n\n| Game | The real result behind it |\n| --- | --- |\n{rows}\n\n"
             "**Looking for someone who checks things like this?** I'm open to internships and entry-level roles.\n\n"
             + buttons(CONTACT, filled="Email", shared="./shared")
-            + f"\n\n[Choose another game](./start.md#choose-a-game) · [Back to profile]({PROFILE})\n")
+            + f"\n\n[Choose another game](./start.md#choose-a-game) · [Back to profile]({PROFILE}){ROOM}")
 
 
 def result_line(score, total):

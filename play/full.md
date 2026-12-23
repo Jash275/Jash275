@@ -40,3 +40,5 @@
 </p>
 
 [Choose another game](./start.md#choose-a-game) · [Back to profile](https://github.com/Jash275)
+
+<br><br><br><br><br><br><br><br>

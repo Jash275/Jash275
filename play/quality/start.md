@@ -45,3 +45,5 @@ First, an example. Without a customer number, nobody knows who bought it. Press 
 <sub>The example does not count.</sub>
 
 Made-up examples. The rules come from my real project. [Back to profile](https://github.com/Jash275)
+
+<br><br><br><br><br><br><br><br>

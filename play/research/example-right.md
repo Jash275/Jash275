@@ -31,3 +31,5 @@ It gives the number of days. B and C only share a word with the question.<br cle
 </p>
 
 Made-up examples. They show the idea behind my paper. [Back to profile](https://github.com/Jash275)
+
+<br><br><br><br><br><br><br><br>
