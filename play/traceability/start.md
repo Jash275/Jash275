@@ -30,17 +30,17 @@ The snake carries a wheel hub to the press. Read both gauges before it moves on.
 First, an example. 37.2 is above the limit of 36.0. Press **Hold: force**.<br clear="left">
 
 <p>
-<a href="./example-wrong.md#answer">
+<a href="./example-wrong.md#not-this-one">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/let-it-go-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/let-it-go-light.svg">
   <img src="../shared/let-it-go-dark.svg" height="58" alt="Let it go"></picture></a>
-<a href="./example-right.md#answer">
+<a href="./example-right.md#right">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/hold-force-filled-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/hold-force-filled-light.svg">
   <img src="../shared/hold-force-filled-dark.svg" height="58" alt="Hold: force"></picture></a>
-<a href="./example-wrong.md#answer">
+<a href="./example-wrong.md#not-this-one">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/hold-depth-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/hold-depth-light.svg">

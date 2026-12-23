@@ -1,4 +1,4 @@
-# <a name="answer"></a>Right.
+# Right.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../shared/say-right-mobile-dark.svg">
@@ -33,3 +33,4 @@ It gives the number of days. B and C only share a word with the question.<br cle
 Made-up examples. They show the idea behind my paper. [Back to profile](https://github.com/Jash275)
 
 <br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br>

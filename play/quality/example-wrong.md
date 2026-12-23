@@ -1,4 +1,4 @@
-# <a name="answer"></a>Not this one.
+# Not this one.
 
 Have another look. Nothing is lost.
 
@@ -30,12 +30,12 @@ Have another look. Nothing is lost.
 Look at the last box. Is there a customer number? Press **Spit it out**.<br clear="left">
 
 <p>
-<a href="./example-wrong.md#answer">
+<a href="./example-wrong.md#not-this-one">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/swallow-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/swallow-light.svg">
   <img src="../shared/swallow-dark.svg" height="58" alt="Swallow"></picture></a>
-<a href="./example-right.md#answer">
+<a href="./example-right.md#right">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/spit-it-out-filled-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/spit-it-out-filled-light.svg">
@@ -47,3 +47,4 @@ Look at the last box. Is there a customer number? Press **Spit it out**.<br clea
 Made-up examples. The rules come from my real project. [Back to profile](https://github.com/Jash275)
 
 <br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br>

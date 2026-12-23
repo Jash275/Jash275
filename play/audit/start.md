@@ -30,12 +30,12 @@ The snake eats accounts that should no longer be open.
 First, an example. They left on 3 March, and someone still used the account 17 days later. Press **Eat it**.<br clear="left">
 
 <p>
-<a href="./example-wrong.md#answer">
+<a href="./example-wrong.md#not-this-one">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/leave-it-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/leave-it-light.svg">
   <img src="../shared/leave-it-dark.svg" height="58" alt="Leave it"></picture></a>
-<a href="./example-right.md#answer">
+<a href="./example-right.md#right">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/eat-it-filled-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/eat-it-filled-light.svg">

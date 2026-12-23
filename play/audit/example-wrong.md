@@ -1,4 +1,4 @@
-# <a name="answer"></a>Not this one.
+# Not this one.
 
 Have another look. Nothing is lost.
 
@@ -30,12 +30,12 @@ Have another look. Nothing is lost.
 Look at the first line of the badge. Has this person left? Press **Eat it**.<br clear="left">
 
 <p>
-<a href="./example-wrong.md#answer">
+<a href="./example-wrong.md#not-this-one">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/leave-it-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/leave-it-light.svg">
   <img src="../shared/leave-it-dark.svg" height="58" alt="Leave it"></picture></a>
-<a href="./example-right.md#answer">
+<a href="./example-right.md#right">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/eat-it-filled-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/eat-it-filled-light.svg">
@@ -47,3 +47,4 @@ Look at the first line of the badge. Has this person left? Press **Eat it**.<br 
 Made-up examples. The rules come from my real project. [Back to profile](https://github.com/Jash275)
 
 <br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br>

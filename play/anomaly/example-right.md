@@ -1,4 +1,4 @@
-# <a name="answer"></a>Right.
+# Right.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../shared/say-right-mobile-dark.svg">
@@ -33,3 +33,4 @@ The others are all close to 4,000.<br clear="left">
 Made-up examples. The rules come from my real project. [Back to profile](https://github.com/Jash275)
 
 <br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br>

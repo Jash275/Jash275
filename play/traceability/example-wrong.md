@@ -1,4 +1,4 @@
-# <a name="answer"></a>Not this one.
+# Not this one.
 
 Have another look. Nothing is lost.
 
@@ -30,17 +30,17 @@ Have another look. Nothing is lost.
 Compare the force with its limits, 28.0 to 36.0. Press **Hold: force**.<br clear="left">
 
 <p>
-<a href="./example-wrong.md#answer">
+<a href="./example-wrong.md#not-this-one">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/let-it-go-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/let-it-go-light.svg">
   <img src="../shared/let-it-go-dark.svg" height="58" alt="Let it go"></picture></a>
-<a href="./example-right.md#answer">
+<a href="./example-right.md#right">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/hold-force-filled-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/hold-force-filled-light.svg">
   <img src="../shared/hold-force-filled-dark.svg" height="58" alt="Hold: force"></picture></a>
-<a href="./example-wrong.md#answer">
+<a href="./example-wrong.md#not-this-one">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/hold-depth-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/hold-depth-light.svg">
@@ -52,3 +52,4 @@ Compare the force with its limits, 28.0 to 36.0. Press **Hold: force**.<br clear
 Made-up examples. The rules come from my real project. [Back to profile](https://github.com/Jash275)
 
 <br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br>

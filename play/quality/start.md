@@ -30,12 +30,12 @@ The snake eats a shop's sales rows. Bad ones upset its stomach.
 First, an example. Without a customer number, nobody knows who bought it. Press **Spit it out**.<br clear="left">
 
 <p>
-<a href="./example-wrong.md#answer">
+<a href="./example-wrong.md#not-this-one">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/swallow-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/swallow-light.svg">
   <img src="../shared/swallow-dark.svg" height="58" alt="Swallow"></picture></a>
-<a href="./example-right.md#answer">
+<a href="./example-right.md#right">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../shared/spit-it-out-filled-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../shared/spit-it-out-filled-light.svg">

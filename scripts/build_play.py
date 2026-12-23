@@ -325,7 +325,8 @@ def page(g, *parts):
 
 def example_page(g, title, opening, hint):
     q = g["example"]
-    links = {a: f"./example-{'right' if a == q['right'] else 'wrong'}.md#answer" for a in answers(g, q)}
+    # Two targets, not one: GitHub does not scroll when only the file changes and the target stays the same.
+    links = {a: "./example-right.md#right" if a == q["right"] else "./example-wrong.md#not-this-one" for a in answers(g, q)}
     shown = choices(g, 0, q, links, filled=q["right"])
     return page(g, title, opening, rule(g), *shown[:-1], says(f"{hint} Press **{q['right']}**."), shown[-1],
                 "<sub>The example does not count.</sub>")
@@ -337,11 +338,13 @@ def game_pages(g):
     answer_title = '# <a name="answer"></a>'  # the same link target whether the answer is right or wrong
     pages = {
         "start.md": example_page(g, f'# {g["name"]}', g["story"], f'First, an example. {example["why"]}'),
-        "example-wrong.md": example_page(g, f"{answer_title}Not this one.", "Have another look. Nothing is lost.", g["hint"]),
-        "example-right.md": page(g, f"{answer_title}Right.", says(example["why"], "right"),
+        "example-wrong.md": example_page(g, "# Not this one.", "Have another look. Nothing is lost.", g["hint"]),
+        "example-right.md": page(g, "# Right.", says(example["why"], "right"),
                                  card("card-0-answer", card_label(g, example, marked=True, done=True)),
                                  buttons({"Start, these count": to_question(g, 0, 0)}, filled="Start, these count")),
     }
+    for name in ("example-wrong.md", "example-right.md"):  # short pages, so they need more room to scroll
+        pages[name] += "<br>" * 10 + "\n"
     for n, q in enumerate(g["questions"]):
         reason = q["why"] if q["why"].startswith(q["right"]) else f'**{q["right"]}.** {q["why"]}'
         go = "See the result" if n + 1 == total else f'Next {g["noun"]}'
